@@ -3,6 +3,9 @@
 # ---------------------------------------------------------------------------
 # Each project's build/ holds generated output, and it IS tracked. That file is
 # what staff actually open, and it has to be downloadable without a toolchain.
+#
+# Exception: marketing/build/ is ignored (below). Its PDFs are large binaries
+# needed only at print time, so they are rebuilt locally instead.
 
 # ---------------------------------------------------------------------------
 # Office originals — kept on disk as historical reference, never build inputs
@@ -11,6 +14,10 @@
 *.docx
 *.xlsm
 *.xlsx
+
+# marketing: original artwork (input to prep/, 37 MB) and the built PDFs
+marketing/LOGOS/
+marketing/build/
 
 # ---------------------------------------------------------------------------
 # Windows / Office cruft

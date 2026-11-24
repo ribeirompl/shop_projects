@@ -19,3 +19,7 @@ you open in a browser — no internet, no install, works off a USB stick.
   whichever way suits (grid, day timeline, slots to fill, or a repeating
   frame for the permanents), watch floor coverage as you go, print the
   roster. Replaces the ShiftHoursEntry spreadsheet.
+
+- **[marketing/](marketing/)** — A5 adverts for OK Foods Blomtuin and Wool and
+  More (each on its own, and both on one page), as print-ready PDFs in colour
+  and greyscale. Unlike the others, the deliverable is a PDF, built locally (not committed).

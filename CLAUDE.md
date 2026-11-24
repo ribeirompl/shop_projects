@@ -21,6 +21,8 @@ does and `CLAUDE.md` for the constraints behind how it is built.
   is produced. It is tracked because that single file is what staff open, and it
   must be downloadable without a toolchain — so rebuild and commit it in the
   same change as the source edit. Never hand-edit anything under `build/`.
+  Exception: `marketing/` renders print PDFs that are large and only needed at
+  print time, so its `build/` is gitignored.
 - **Builds fail loudly.** Each `build.js` refuses to write output that reaches
   for the network or that got mangled on the way in. A broken single-file build
   is invisible until someone opens it.

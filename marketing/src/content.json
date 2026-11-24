@@ -1,0 +1,52 @@
+{
+  "address": {
+    "centre": "Blomtuin Shopping Centre",
+    "street": "12 Suikerbos Street",
+    "suburb": "Blomtuin, Bellville",
+    "maps": "https://www.google.com/maps/search/?api=1&query=12+Suikerbos+Street%2C+Blomtuin%2C+Bellville"
+  },
+  "ok": {
+    "name": "OK Foods Blomtuin",
+    "tagline": "Owners you can count on!",
+    "headline": "Fresh food,\nfriendly faces.",
+    "countOn": "Join at the till and earn cash back on your shopping.",
+    "phone": "021 919 2900",
+    "hoursDays": "Open 7 days",
+    "hoursTimes": "07:00 – 20:00",
+    "maps": "https://www.google.com/maps/search/?api=1&query=OK+Foods+Blomtuin%2C+12+Suikerbos+Street%2C+Bellville",
+    "depts": [
+      "Fresh Produce",
+      "Bakery",
+      "Butchery"
+    ]
+  },
+  "wool": {
+    "name": "Wool and More",
+    "headline": "Your next project\nstarts here.",
+    "subhead": "Everything for knitting, crochet and sewing.",
+    "items": [
+      "Wool & Yarn",
+      "Needles",
+      "Buttons",
+      "Threads"
+    ],
+    "ticks": [
+      "Wool & Yarn",
+      "Needles & hooks",
+      "Buttons, threads & trims"
+    ],
+    "stockists": "Proud stockists of",
+    "corner": "Around the corner from OK Foods",
+    "phone": "021 919 7528",
+    "hours1Days": "Mon – Fri",
+    "hours1Times": "9:00 – 18:00",
+    "hours2Days": "Saturday",
+    "hours2Times": "9:00 – 14:00",
+    "maps": "https://www.google.com/maps/search/?api=1&query=12+Suikerbos+Street%2C+Blomtuin%2C+Bellville"
+  },
+  "scan": "Scan for directions",
+  "liquor": {
+    "name": "OK Liquor",
+    "nextDoor": "Next door:"
+  }
+}

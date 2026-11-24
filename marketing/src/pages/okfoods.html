@@ -1,0 +1,40 @@
+{{> head}}
+<body>
+<main class="page">
+
+  <header class="band ok-head">
+    <img class="logo" src="{{img:ok-logo.png}}" alt="{{ok.name}}">
+    <p class="ok-tagline fit">{{ok.tagline}}</p>
+  </header>
+
+  <section class="band ok-hero">
+    <img class="photo" src="{{img:photos/store-produce-display.jpg}}" alt="">
+    <div class="ok-headline"><h1>{{ok.headline}}</h1></div>
+  </section>
+
+  <section class="band ok-mid fit">
+    <p class="depts">{{ok.depts.0}}<span class="dot">•</span>{{ok.depts.1}}<span class="dot">•</span>{{ok.depts.2}}</p>
+    <p class="ok-count"><b>Count On!</b>&nbsp; {{ok.countOn}}</p>
+    {{> next-door}}
+  </section>
+
+  <footer class="band ok-foot fit">
+    <div class="fit">
+      <div class="foot-label">Find us</div>
+      <div class="foot-strong">{{address.centre}}</div>
+      <div class="foot-text">{{address.street}}<br>{{address.suburb}}</div>
+    </div>
+    <div class="fit">
+      <div class="foot-label">{{ok.hoursDays}}</div>
+      <div class="foot-strong">{{ok.hoursTimes}}</div>
+      <div class="foot-phone">{{> icon-phone}}{{ok.phone}}</div>
+    </div>
+    <div class="qr-col">
+      <div class="qr-tile">{{qr:ok.maps}}</div>
+      <div class="qr-cap">{{scan}}</div>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{{> head}}
+<body>
+<main class="page">
+
+  <header class="band wm-head">
+    <div class="wm-place">Blomtuin</div>
+    <div class="wm-mark-wrap" style="width:122mm">{{svg:wool-mark}}</div>
+  </header>
+
+  <section class="band wm-hero">
+    <img class="photo" src="{{img:photos/wool-yarn-1.jpg}}" alt="">
+    <div class="wm-card fit">
+      <h1>{{wool.headline}}</h1>
+      <p>{{wool.subhead}}</p>
+    </div>
+  </section>
+
+  <section class="band wm-mid fit">
+    <p class="depts">{{wool.items.0}}<span class="dot">•</span>{{wool.items.1}}<span class="dot">•</span>{{wool.items.2}}<span class="dot">•</span>{{wool.items.3}}</p>
+  </section>
+
+  <section class="band wm-info fit">
+    <div class="fit">
+      <div class="foot-label">Find us</div>
+      <div class="foot-strong">{{address.centre}}</div>
+      <div class="foot-text">{{address.street}}<br>{{address.suburb}}</div>
+      <div class="corner">{{wool.corner}}</div>
+    </div>
+    <div class="fit">
+      <div class="foot-label">Trading hours</div>
+      <div class="hours"><b>{{wool.hours1Days}}</b><span>{{wool.hours1Times}}</span><b>{{wool.hours2Days}}</b><span>{{wool.hours2Times}}</span></div>
+      <div class="foot-phone">{{> icon-phone}}{{wool.phone}}</div>
+    </div>
+    <div class="qr-col">
+      <div class="qr-tile">{{qr:wool.maps}}</div>
+      <div class="qr-cap">{{scan}}</div>
+    </div>
+  </section>
+
+  <footer class="band wm-brand">
+    <div class="lead">{{wool.stockists}}</div>
+    <div class="logos">
+      <img class="logo" src="{{img:brand-mirage.png}}" alt="Mirage">
+      <img class="logo elle" src="{{img:brand-elle.png}}" alt="Elle">
+      <img class="logo" src="{{img:brand-charity.png}}" alt="Charity">
+      <img class="logo" src="{{img:brand-puregold.png}}" alt="Pure Gold">
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

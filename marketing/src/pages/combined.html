@@ -1,0 +1,53 @@
+{{> head}}
+<body>
+<main class="page">
+
+  <section class="band cb-ok">
+    <div class="cb-text fit">
+      <img class="logo" src="{{img:ok-logo.png}}" alt="{{ok.name}}">
+      <h2 class="fit">{{ok.headline}}</h2>
+      <ul class="ticks fit">
+        <li>{{ok.depts.0}}</li><li>{{ok.depts.1}}</li><li>{{ok.depts.2}}</li>
+      </ul>
+      {{> next-door}}
+    </div>
+    <div class="cb-photo"><img class="photo" src="{{img:photos/store-produce-display.jpg}}" alt=""></div>
+  </section>
+  <section class="band cb-ok-bar fit">
+    <span><b>{{ok.hoursDays}}</b> · {{ok.hoursTimes}}</span>
+    <span class="foot-phone">{{> icon-phone}}{{ok.phone}}</span>
+  </section>
+
+
+  <section class="band cb-wm">
+    <div class="cb-photo"><img class="photo" src="{{img:photos/wool-yarn-1.jpg}}" alt=""></div>
+    <div class="cb-panel fit">
+      <div class="wm-place">Blomtuin</div>
+      {{svg:wool-mark}}
+      <h2 class="fit">{{wool.headline}}</h2>
+      <ul class="ticks fit">
+        <li>{{wool.ticks.0}}</li><li>{{wool.ticks.1}}</li><li>{{wool.ticks.2}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band cb-wm-bar fit">
+    <div class="fit">
+      <div class="foot-label">Find both of us at</div>
+      <div class="foot-strong">{{address.centre}}</div>
+      <div class="foot-text">{{address.street}}<br>{{address.suburb}}</div>
+    </div>
+    <div class="fit">
+      <div class="foot-label">Wool and More</div>
+      <div class="hours"><b>{{wool.hours1Days}}</b><span>{{wool.hours1Times}}</span><b>{{wool.hours2Days}}</b><span>{{wool.hours2Times}}</span></div>
+      <div class="foot-phone">{{> icon-phone}}{{wool.phone}}</div>
+    </div>
+    <div class="qr-col">
+      <div class="qr-tile">{{qr:address.maps}}</div>
+      <div class="qr-cap">{{scan}}</div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

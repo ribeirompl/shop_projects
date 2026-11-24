@@ -1,0 +1,244 @@
+/* ==========================================================================
+   flyer.css — every A5 advert.
+
+   GEOMETRY (mm) is all in the first :root block: the bands of each layout,
+   top to bottom. Change a number there, not in a rule below.
+   COLOUR is the second block; [data-mode="grey"] swaps it for the greyscale
+   build, which is tuned for contrast rather than a straight desaturation
+   (red and green land on nearly the same grey, so they are reassigned).
+   ========================================================================== */
+
+:root{
+  --page-w: 148mm;  --page-h: 210mm;
+  --safe: 7mm;                       /* text never closer to the trim than this */
+
+  /* okfoods.html — bands top to bottom */
+  --ok-head:   0mm;  --ok-head-h:  40mm;
+  --ok-hero:  40mm;  --ok-hero-h:  87mm;
+  --ok-mid:  127mm;  --ok-mid-h:   39mm;
+  --ok-foot: 166mm;  --ok-foot-h:  44mm;
+
+  /* woolandmore.html */
+  --wm-head:   0mm;  --wm-head-h:  36mm;
+  --wm-hero:  36mm;  --wm-hero-h: 100mm;
+  --wm-mid:  136mm;  --wm-mid-h:   22mm;
+  --wm-info: 158mm;  --wm-info-h:  34mm;
+  --wm-brand:192mm;  --wm-brand-h: 18mm;
+
+  /* combined.html — OK top half, Wool bottom half, white gap on the seam */
+  --cb-photo-w: 70mm;
+  --cb-ok-bar:  83mm;  --cb-ok-bar-h: 18mm;      /* red hours/phone bar   */
+  --cb-wm-top: 107mm;
+  --cb-wm-bar: 183mm;  --cb-wm-bar-h: 27mm;      /* address/hours/QR bar  */
+
+  --qr: 24mm;  --qr-small: 22mm;
+}
+
+:root{
+  --paper: #fff;
+  --ink:   #1d252d;
+  --muted: #55606b;
+
+  --ok-red:      #e30713;          /* logo red */
+  --ok-red-dark: #a8050f;
+  --ok-green:    #00963f;          /* logo green */
+  --ok-tint:     #fff3ee;
+  --on-ok-red:   #fff;
+
+  --wm-blue:      #1b9ed2;         /* sign blue */
+  --wm-blue-dark: #0b5f86;
+  --wm-pink:      #fc8df8;         /* yarn-ball pink */
+  --wm-pink-ink:  #8a137f;
+  --wm-cream:     #f2f9fd;
+  --on-wm-blue:   #fff;
+  --wm-brand-bg:  #1b9ed2;         /* the yarn logos were drawn for this blue */
+
+  --photo-filter: none;
+  --logo-filter:  none;
+}
+
+[data-mode="grey"]{
+  --ink:   #000;
+  --muted: #333;
+
+  --ok-red:      #1a1a1a;          /* solid panels go near-black: white text pops */
+  --ok-red-dark: #000;
+  --ok-green:    #4a4a4a;
+  --ok-tint:     #ececec;
+
+  --wm-blue:      #2b2b2b;
+  --wm-blue-dark: #000;
+  --wm-pink:      #c4c4c4;         /* yarn ball stays light against the dark band */
+  --wm-pink-ink:  #000;
+  --wm-cream:     #efefef;
+  --wm-brand-bg:  #868686;         /* = the sign blue's own grey: the blue left inside
+                                      Charity/Pure Gold letters vanishes, and Mirage's navy still reads */
+
+  --photo-filter: grayscale(1) contrast(1.12) brightness(1.04);
+  --logo-filter:  grayscale(1) contrast(1.25);
+}
+
+/* ==========================================================================
+   SHEET
+   ========================================================================== */
+
+@page{ size: 148mm 210mm; margin: 0; }
+*{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body{ margin: 0; padding: 0; background: var(--paper); }
+
+.page{
+  position: relative; overflow: hidden;
+  width: var(--page-w); height: var(--page-h);
+  background: var(--paper); color: var(--ink);
+  font-family: 'Montserrat', sans-serif; font-size: 9pt; line-height: 1.25;
+}
+.band{ position: absolute; left: 0; right: 0; }
+.photo{ display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--photo-filter); }
+.logo { display: block; filter: var(--logo-filter); }
+p, h1, h2, h3{ margin: 0; text-wrap: pretty; }
+
+.ico{ width: 1.05em; height: 1.05em; vertical-align: -0.16em; margin-right: 0.35em; fill: currentColor; }
+
+/* QR on its own white tile in both modes — scanners want dark-on-light. */
+/* The tile hugs the code; a caption wider than the code must not stretch it. */
+.qr-col{ display: flex; flex-direction: column; align-items: center; }
+.qr-tile{ background: #fff; border-radius: 2mm; padding: 1.6mm; line-height: 0; }
+.qr-tile svg.qr{ width: var(--qr); height: var(--qr); display: block; }
+.qr-tile svg.qr path[fill="#ffffff"]{ fill: #fff; }
+.qr-cap{ font-size: 6.2pt; font-weight: 700; text-align: center; margin-top: 1.2mm;
+         letter-spacing: .02em; text-transform: uppercase; }
+
+/* The Wool and More mark: classes come from prep/prepare_assets.py. */
+.wm-mark{ display: block; width: 100%; height: auto; }
+.wm-mark .wm-word{ fill: var(--on-wm-blue); }
+.wm-mark .wm-ball{ fill: var(--wm-pink); }
+.wm-mark .wm-and { font-family: 'Sanseriffic'; }
+
+
+/* ==========================================================================
+   OK FOODS — okfoods.html
+   ========================================================================== */
+
+.ok-head{ top: var(--ok-head); height: var(--ok-head-h);
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6mm; }
+.ok-head .logo{ width: 100mm; }
+.ok-tagline{ font-size: 9.5pt; font-weight: 700; font-style: italic; color: var(--ok-red); letter-spacing: .01em; }
+
+.ok-hero{ top: var(--ok-hero); height: var(--ok-hero-h); }
+.ok-hero .photo{ object-position: 50% 55%; }
+.ok-headline{
+  position: absolute; left: -4mm; bottom: 8mm; width: 118mm;
+  padding: 4.5mm 6mm 5mm 11mm;
+  background: var(--ok-red); color: var(--on-ok-red);
+  transform: skewX(-8deg); transform-origin: bottom left;
+  box-shadow: 0 0 0 0.9mm #fff;
+}
+.ok-headline h1{ transform: skewX(8deg); font-size: 26pt; font-weight: 900; line-height: 1.02; letter-spacing: -.01em; }
+
+/* One quiet band between photo and footer: what we sell, and one call to action. */
+.ok-mid{ top: var(--ok-mid); height: var(--ok-mid-h); padding: 0 var(--safe);
+         display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; text-align: center; gap: 0; }
+.depts{ font-size: 12.5pt; font-weight: 800; color: var(--ink); letter-spacing: .01em; }
+.depts .dot{ color: var(--ok-green); margin: 0 1.6mm; }
+.ok-count{ font-size: 8.6pt; font-weight: 600; color: var(--muted); }
+.ok-count b{ color: var(--ok-red); font-weight: 900; }
+
+/* OK Liquor is a separate shop next door: a small mention, never a second headline. */
+.next-door{ display: flex; align-items: center; gap: 2.6mm; font-size: 9pt; font-weight: 700; color: var(--muted); }
+.next-door .logo{ height: 19mm; width: auto; }
+.cb-ok .next-door .logo{ width: auto; height: 14mm; }
+
+.ok-foot{ top: var(--ok-foot); height: var(--ok-foot-h); background: var(--ok-red); color: var(--on-ok-red);
+          display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 5mm; align-items: center;
+          padding: 0 var(--safe); }
+.foot-label{ font-size: 6.5pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin-bottom: 1mm; }
+.foot-strong{ font-size: 10.5pt; font-weight: 800; line-height: 1.2; }
+.foot-text{ font-size: 8.8pt; font-weight: 500; line-height: 1.3; }
+.foot-phone{ font-size: 14pt; font-weight: 900; margin-top: 1.4mm; white-space: nowrap; }
+.ok-foot .qr-col{ color: #fff; }
+
+/* ==========================================================================
+   WOOL AND MORE — woolandmore.html
+   ========================================================================== */
+
+.wm-head{ top: var(--wm-head); height: var(--wm-head-h); background: var(--wm-blue); color: var(--on-wm-blue);
+          display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.wm-head .wm-mark{ width: 122mm; }
+.wm-place{ font-family: 'Sanseriffic'; font-size: 13pt; letter-spacing: .12em; margin-bottom: -0.5mm; }
+
+.wm-hero{ top: var(--wm-hero); height: var(--wm-hero-h); }
+.wm-hero .photo{ object-position: 50% 40%; }
+.wm-card{
+  position: absolute; left: var(--safe); bottom: 8mm; width: 104mm;
+  background: #fff; border-radius: 2.5mm; padding: 5mm 6mm 5.2mm;
+  border-left: 2.4mm solid var(--wm-pink);
+  box-shadow: 0 0.8mm 3mm rgba(0,0,0,.25);
+}
+.wm-card h1{ font-size: 23pt; font-weight: 900; line-height: 1.04; color: var(--wm-blue-dark); letter-spacing: -.01em; }
+.wm-card p { font-size: 9.2pt; font-weight: 600; margin-top: 2.4mm; color: var(--ink); }
+
+.wm-mid{ top: var(--wm-mid); height: var(--wm-mid-h); padding: 0 var(--safe);
+         display: flex; align-items: center; justify-content: center; text-align: center; }
+.wm-mid .depts .dot{ color: var(--wm-blue); }
+
+.wm-info{ top: var(--wm-info); height: var(--wm-info-h); padding: 0 var(--safe);
+          display: grid; grid-template-columns: 1.15fr 1fr auto; gap: 4.5mm; align-items: center;
+          border-top: 0.4mm solid var(--wm-blue); }
+.wm-info .foot-label{ color: var(--wm-blue-dark); opacity: 1; }
+.wm-info .foot-strong{ color: var(--ink); }
+.wm-info .corner{ font-size: 8pt; font-weight: 800; font-style: italic; color: var(--wm-pink-ink); margin-top: 1.2mm; }
+.wm-info .foot-phone{ color: var(--wm-blue-dark); }
+.wm-info .qr-tile{ border: 0.35mm solid var(--wm-blue); }
+.wm-info .qr-tile svg.qr{ width: var(--qr-small); height: var(--qr-small); }
+.wm-info .qr-cap{ color: var(--wm-blue-dark); }
+.hours{ display: grid; grid-template-columns: auto auto; column-gap: 2.5mm; row-gap: .4mm;
+        font-size: 8.8pt; font-weight: 500; }
+.hours b{ font-weight: 800; }
+
+.wm-brand{ top: var(--wm-brand); height: var(--wm-brand-h); background: var(--wm-brand-bg); color: #fff;
+           display: flex; align-items: center; gap: 4mm; padding: 0 var(--safe); }
+.wm-brand .lead{ text-shadow: 0 0 1.2mm rgba(0,0,0,.35); font-size: 6.5pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; width: 17mm; line-height: 1.25; }
+.wm-brand .logos{ flex: 1; display: flex; justify-content: space-between; align-items: center; }
+.wm-brand .logo{ height: 9mm; width: auto; filter: var(--photo-filter); }
+.wm-brand .logo.elle{ height: 10.5mm; }
+
+/* ==========================================================================
+   COMBINED — combined.html
+   ========================================================================== */
+
+.cb-ok{ top: 0; height: var(--cb-ok-bar); }
+.cb-ok .cb-photo{ position: absolute; right: 0; top: 0; width: var(--cb-photo-w); height: var(--cb-ok-bar); }
+.cb-ok .cb-photo .photo{ object-position: 50% 60%; }
+.cb-ok .cb-text{ position: absolute; left: var(--safe); top: 6mm; justify-content: space-between; width: calc(var(--page-w) - var(--cb-photo-w) - var(--safe) - 5mm);
+                 height: calc(var(--cb-ok-bar) - 11mm); display: flex; flex-direction: column; }
+.cb-text > *, .cb-panel > *{ flex-shrink: 0; }
+.cb-ok .logo{ width: 100%; }
+.cb-ok h2{ font-size: 17pt; font-weight: 900; line-height: 1.05; color: var(--ok-red); letter-spacing: -.01em; }
+.cb-ok .tagline{ font-size: 8pt; font-weight: 700; font-style: italic; color: var(--ok-red); }
+.ticks{ list-style: none; margin: 0; padding: 0; font-size: 9pt; font-weight: 700; display: grid; gap: .9mm; }
+.ticks li::before{ content: "✓"; display: inline-block; width: 4.2mm; font-weight: 900; }
+.cb-ok .ticks li::before{ color: var(--ok-green); }
+.cb-ok-bar{ top: var(--cb-ok-bar); height: var(--cb-ok-bar-h); background: var(--ok-red); color: #fff;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 var(--safe);
+            font-size: 9pt; font-weight: 700; }
+.cb-ok-bar .foot-phone{ margin: 0; }
+
+
+.cb-wm{ top: var(--cb-wm-top); height: calc(var(--cb-wm-bar) - var(--cb-wm-top)); }
+.cb-wm .cb-photo{ position: absolute; left: 0; top: 0; width: var(--cb-photo-w); height: 100%; }
+.cb-wm .cb-panel{ position: absolute; right: 0; top: 0; left: var(--cb-photo-w); height: 100%;
+                  background: var(--wm-blue); color: #fff; padding: 5mm var(--safe) 4mm 5mm;
+                  display: flex; flex-direction: column; gap: 3.4mm; }
+.cb-wm .cb-panel .wm-place{ font-size: 9pt; text-align: center; margin: 0 0 -1.5mm; }
+.cb-wm h2{ font-size: 14.5pt; font-weight: 900; line-height: 1.08; }
+.cb-wm .ticks li::before{ color: var(--wm-pink); }
+.cb-wm .ticks{ font-size: 8.6pt; }
+
+.cb-wm-bar{ top: var(--cb-wm-bar); height: var(--cb-wm-bar-h); background: var(--wm-cream);
+            display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 4mm; align-items: center;
+            padding: 0 var(--safe); border-top: 0.6mm solid var(--wm-blue); }
+.cb-wm-bar .foot-label{ color: var(--wm-blue-dark); opacity: 1; }
+.cb-wm-bar .foot-phone{ font-size: 11pt; color: var(--wm-blue-dark); margin-top: .8mm; }
+.cb-wm-bar .qr-tile{ padding: 1mm; }
+.cb-wm-bar .qr-tile svg.qr{ width: 18mm; height: 18mm; }
+.cb-wm-bar .qr-cap{ font-size: 5.4pt; margin-top: .6mm; color: var(--wm-blue-dark); }
