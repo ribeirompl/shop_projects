@@ -1,0 +1,240 @@
+:root{
+  --ink:#1d2327; --muted:#5f6b73; --line:#d9dee2; --bg:#f6f7f8; --card:#fff; --head:#eef1f3; --zebra:#fafbfc; --hover:#eef5fb;
+  --problem:#b3261e; --problem-bg:#fdecea;
+  --check:#8a5a00;   --check-bg:#fff4d6;
+  --info:#2f5e86;    --info-bg:#eaf1f7;
+  --ok:#2e6b3a;      --ok-bg:#e9f5ec;
+  --mono:"Cascadia Mono","Consolas","Menlo","DejaVu Sans Mono",monospace;
+  /* barcodes and codes: a plain UI face — its 0 is an open oval (monospace
+     faces like Consolas dot or slash it, which reads as 8) — with
+     fixed-width digits so codes still line up */
+  --digits:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --controls-h:0px;                         /* set by app.js: height of the sticky controls */
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit}
+
+/* ---- top bar ------------------------------------------------------------- */
+.appbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:8px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.appbar h1{margin:0;font-size:18px}
+.appbar .sub{color:var(--muted);font-size:13px}
+.filesbar{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filesbar .loaded{margin:0}
+.filesbar button{padding:3px 10px;border:1px solid var(--line);background:var(--card);border-radius:4px;cursor:pointer;font-size:13px}
+main{padding:10px 20px 24px}
+
+/* ---- files --------------------------------------------------------------- */
+.drop{border:2px dashed var(--line);border-radius:8px;background:var(--card);padding:16px 18px;margin-bottom:10px}
+.drop p{margin:4px 0}
+body.dragging .drop,body.dragging .filesbar{outline:3px dashed var(--info);outline-offset:2px}
+.hint{color:var(--muted)}
+.pick{color:var(--info);text-decoration:underline;cursor:pointer}
+.pick input{display:none}
+.loaded{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.loaded li{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 8px;font-size:12px}
+.loaded li button{border:0;background:none;color:var(--muted);cursor:pointer;padding:0 0 0 6px}
+
+.status{margin:10px 0;color:var(--muted)}
+
+/* ---- alerts -------------------------------------------------------------- */
+.banner{border-left:4px solid;border-radius:4px;padding:8px 12px;margin:8px 0}
+.banner.problem{border-color:var(--problem);background:var(--problem-bg)}
+.banner.check{border-color:var(--check);background:var(--check-bg)}
+.banner.info{border-color:var(--info);background:var(--info-bg)}
+.banner ul{margin:4px 0 0;padding-left:20px}
+
+/* ---- overview (collapsible) ---------------------------------------------- */
+.overview{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 8px}
+.overview > summary{cursor:pointer;padding:6px 12px;list-style:none;user-select:none}
+.overview > summary::-webkit-details-marker{display:none}
+.overview > summary::before{content:'▸';display:inline-block;width:1em;color:var(--muted);transition:transform .1s}
+.overview[open] > summary::before{transform:rotate(90deg)}
+.ov-title{font-weight:600}
+.ov-sum{color:var(--muted);font-size:13px}
+.ov-sum .warn{color:var(--check);font-weight:600}
+.ov-sum .err{color:var(--problem);font-weight:600}
+.overview[open] > summary{border-bottom:1px solid var(--line)}
+.overview #banners,.overview .cards{padding:0 12px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:10px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer}
+.card:hover{border-color:#aab4bb}
+.card.selected{outline:3px solid var(--info);outline-offset:-1px}
+.card h2{margin:0;font-size:15px}
+.card .src{color:var(--muted);font-size:12px;margin:2px 0 6px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:0;font-size:14px}
+.card dt{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.card dd{margin:0}
+.card .problem{color:var(--problem)} .card .check{color:var(--check)} .card .ok{color:var(--ok)}
+.card .notes{margin:6px 0 0;font-size:12px;color:var(--check)}
+.card .handled{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.card .handled:empty{display:none}
+.card.unchecked{border-style:dashed}
+.card.unchecked .why{font-size:13px;margin:4px 0 0}
+.card.allcard{display:flex;flex-direction:column;justify-content:center}
+
+/* ---- sticky controls ----------------------------------------------------- */
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 4px;border-bottom:1px solid var(--line)}
+.picker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.picker button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 10px;cursor:pointer}
+.picker button:hover{border-color:#aab4bb}
+.picker button[aria-pressed=true]{background:var(--info);border-color:var(--info);color:#fff}
+.picker .ref{font-weight:600;font-family:var(--digits);font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.02em}
+.picker .kind{font-size:12px;opacity:.75}
+.picker .badge{font-size:12px;border-radius:10px;padding:0 7px;background:var(--problem-bg);color:var(--problem);font-weight:600}
+.picker .badge.done{background:var(--ok-bg);color:var(--ok)}
+.picker .badge.none{background:var(--head);color:var(--muted);font-weight:400}
+.picker button[aria-pressed=true] .badge{background:rgba(255,255,255,.2);color:#fff}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:3px 11px;cursor:pointer;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs .n{opacity:.7;margin-left:5px;font-variant-numeric:tabular-nums}
+.tabs button.empty{opacity:.55}
+.toolbar input[type=search]{padding:4px 8px;border:1px solid var(--line);border-radius:4px;min-width:200px;font:inherit}
+.toolbar > button,.menu > summary{padding:4px 11px;border:1px solid var(--ink);background:var(--card);border-radius:4px;cursor:pointer;font-size:14px}
+.menu{position:relative}
+.menu > summary{list-style:none;user-select:none}
+.menu > summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;right:0;top:calc(100% + 4px);z-index:10;display:flex;flex-direction:column;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:4px}
+.menu-list button{text-align:left;border:0;background:none;padding:7px 10px;border-radius:4px;cursor:pointer}
+.menu-list button:hover{background:var(--bg)}
+.menu-list button.danger{color:var(--problem)}
+.blurb{color:var(--muted);margin:4px 0;font-size:13px}
+
+/* progress + view switch */
+.progress{display:grid;grid-template-columns:auto minmax(140px,360px) auto;gap:2px 10px;align-items:center;margin:2px 0 4px}
+.prog{display:contents}
+.pname{font-weight:600;white-space:nowrap;font-family:var(--digits);font-size:13px}
+.pbar{display:flex;height:10px;background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.pbar .b-1{background:var(--ok)}
+.pbar .b-2{background:var(--problem)}
+.pbar .b-ignored{background:#9aa5ad}
+.ptext{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+.views{display:flex;gap:4px;margin:2px 0 2px}
+.views button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:2px 10px;cursor:pointer;font-size:13px}
+.views button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.views .n{opacity:.7;margin-left:4px}
+
+/* ---- the table ----------------------------------------------------------- */
+/* fills the screen under the sticky controls; scrolls on its own */
+.tablewrap{overflow:auto;max-height:calc(100vh - var(--controls-h) - 8px);background:var(--card);border:1px solid var(--line);border-radius:6px;margin-top:6px}
+table{border-collapse:collapse;width:max-content;min-width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;max-width:380px}
+th{position:sticky;top:0;background:var(--head);z-index:2;white-space:nowrap;font-size:13px}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:hover td{background:var(--hover)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* the barcode is what staff read off and type in: big, clear, unbreakable */
+td.bc{font-family:var(--digits);font-variant-numeric:tabular-nums lining-nums;font-size:17px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+td.desc{min-width:240px}
+td.price{font-size:15px}
+td.why{min-width:240px;max-width:460px;font-size:13.5px}
+tr.lvl-problem td:first-child,tr.problem td:first-child{box-shadow:inset 4px 0 var(--problem)}
+tr.lvl-check td:first-child,tr.check td:first-child{box-shadow:inset 4px 0 var(--check)}
+tr.lvl-info td:first-child,tr.info td:first-child{box-shadow:inset 4px 0 var(--info)}
+td.lvl-Problem{color:var(--problem);font-weight:600}
+td.lvl-Check{color:var(--check);font-weight:600}
+.more{padding:10px;color:var(--muted)}
+
+/* metadata: after the important columns, quieter */
+th.meta,td.meta{color:var(--muted);font-size:12px}
+td.meta.bc{font-size:13px;font-weight:400}
+th.metastart,td.metastart{border-left:2px solid var(--line)}
+
+/* marks */
+td.marks{white-space:nowrap}
+table.markable td.marks button{border:1px solid var(--line);background:var(--card);border-radius:4px;width:32px;height:28px;cursor:pointer;font-size:15px}
+table.markable td.marks button + button{margin-left:3px}
+table.markable td.marks button:is([data-mark=ok],[data-mark=fixed])[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+table.markable td.marks button[data-mark=wrong][aria-pressed=true]{background:var(--problem);border-color:var(--problem);color:#fff}
+table.markable td.marks button[data-mark=ignored][aria-pressed=true]{background:#6b7780;border-color:#6b7780;color:#fff}
+table.markable input.note{width:190px;padding:3px 6px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:13px}
+table.markable tbody tr.mark-fixed td{background:var(--ok-bg)}
+table.markable tr.mark-fixed td:not(.marks),table.markable tr.mark-ignored td:not(.marks){opacity:.55}
+table.markable tr.stale td.why{color:var(--problem);font-weight:600}
+
+/* checklist */
+table.checklist tr.grouphead td{background:var(--head);font-weight:600;font-size:14px}
+table.checklist tbody tr.mark-ok td{background:var(--ok-bg)}
+table.checklist tbody tr.mark-wrong td{background:var(--problem-bg)}
+table.checklist td.warn{color:var(--problem);font-weight:600}
+.gcount{float:right;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-weight:400}
+.linkish{border:0;background:none;color:var(--info);text-decoration:underline;cursor:pointer;padding:0}
+
+/* ---- print: the table, not the controls ---------------------------------- */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff;font-size:10px}
+  .appbar .sub,.filesbar,.drop,.toolbar,.status,.views,.picker,.overview{display:none}
+  .controls{position:static;border:0;background:none}
+  main{padding:0}
+  .tablewrap{max-height:none;overflow:visible;border:0}
+  table{width:100%;font-size:9px}
+  td.bc{font-size:10px}
+  th{position:static}
+  tr{break-inside:avoid}
+  table.markable input.note{border:0}
+}
+
+/* keyboard cursor + key hints */
+table.markable tbody tr.cursor td{background:#dcebf8 !important;opacity:1 !important}
+table.markable tbody tr.cursor td:first-child{box-shadow:inset 5px 0 var(--info)}
+.viewrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.keys{color:var(--muted);font-size:12px}
+kbd{display:inline-block;min-width:1.5em;padding:0 4px;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;background:var(--card);font:11px var(--mono);text-align:center;margin:0 1px}
+.progress{grid-template-columns:auto 320px auto;justify-content:start}
+@media print{ .keys{display:none} }
+
+/* barcode digit groups (spacing only — copy still gives the plain digits) */
+td.bc .g + .g{margin-left:.42em}
+.toolbar > button.groupbtn{font-family:var(--digits);font-variant-numeric:tabular-nums;min-width:6.5em}
+.toolbar > button.groupbtn[aria-pressed=true]{background:var(--info-bg);border-color:var(--info)}
+
+/* cursor row clears the sticky table header when scrolled into view */
+tbody tr{scroll-margin-top:44px}
+.print-only{display:none}
+@media print{
+  .print-only{display:inline}
+  .blurb{color:#000;font-size:11px}
+  /* marks must survive "background graphics: off" */
+  table.markable td.marks button[aria-pressed=false]{display:none}
+  table.markable td.marks button[aria-pressed=true]{border:1px solid #000;color:#000 !important;background:none !important}
+  .pbar,.pbar span,table.markable tr td{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* ---- stronger contrast between row states (overrides the softer rules above) ---- */
+/* handled findings: clearly tinted, text well back */
+table.markable tbody tr.mark-fixed td,
+table.checklist tbody tr.mark-ok td{background:#d3eedb}
+table.markable tbody tr.mark-ignored td{background:#e6e9ec}
+table.markable tr.mark-fixed td:not(.marks),
+table.checklist tr.mark-ok td:not(.marks){opacity:.42}
+table.markable tr.mark-ignored td:not(.marks){opacity:.32}
+table.markable tr.mark-ignored td.desc{text-decoration:line-through;text-decoration-color:rgba(0,0,0,.35)}
+/* checklist ✗: still needs action — strong red, full strength */
+table.checklist tbody tr.mark-wrong td{background:#f6d0cb}
+table.checklist tbody tr.mark-wrong td:first-child{box-shadow:inset 5px 0 var(--problem)}
+/* the mark buttons themselves stay crisp */
+table.markable td.marks{opacity:1}
+
+/* keyboard cursor: unmistakable, and never faded */
+table.markable tbody tr.cursor td{
+  background:#c7e0f8 !important;opacity:1 !important;text-decoration:none !important;
+  box-shadow:inset 0 2px 0 var(--info),inset 0 -2px 0 var(--info);
+}
+table.markable tbody tr.cursor td:first-child{box-shadow:inset 6px 0 0 var(--info),inset 0 2px 0 var(--info),inset 0 -2px 0 var(--info)}
+table.markable tbody tr.cursor td:last-child{box-shadow:inset -2px 0 0 var(--info),inset 0 2px 0 var(--info),inset 0 -2px 0 var(--info)}
+/* fade the TEXT, not the cell — opacity would wash out the tint too */
+table.markable tr.mark-fixed td:not(.marks),
+table.checklist tr.mark-ok td:not(.marks),
+table.markable tr.mark-ignored td:not(.marks){opacity:1}
+table.markable tr.mark-fixed td:not(.marks),
+table.checklist tr.mark-ok td:not(.marks){color:#6d8a74}
+table.markable tr.mark-ignored td:not(.marks){color:#9aa2a8}
+table.markable tbody tr.mark-fixed td,
+table.checklist tbody tr.mark-ok td{background:#cdebd5}
+table.markable tbody tr.mark-ignored td{background:#e3e6e9}

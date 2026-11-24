@@ -15,6 +15,11 @@
 *.xlsm
 *.xlsx
 
+# promotions_check: the shop's system exports and HO workbooks (shop data,
+# kept locally as test samples) and the CLI's scratch output
+promotions_check/samples/
+promotions_check/out/
+
 # marketing: original artwork (input to prep/, 37 MB) and the built PDFs
 marketing/LOGOS/
 marketing/build/

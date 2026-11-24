@@ -20,6 +20,10 @@ you open in a browser — no internet, no install, works off a USB stick.
   frame for the permanents), watch floor coverage as you go, print the
   roster. Replaces the ShiftHoursEntry spreadsheet.
 
+- **[promotions_check/](promotions_check/)** — drop in head office's SPA
+  workbook and the promotion PDFs exported from the retail system; see every
+  price difference, missing line and extra line, and download it as Excel.
+
 - **[marketing/](marketing/)** — A5 adverts for OK Foods Blomtuin and Wool and
   More (each on its own, and both on one page), as print-ready PDFs in colour
   and greyscale. Unlike the others, the deliverable is a PDF, built locally (not committed).

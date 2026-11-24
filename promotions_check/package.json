@@ -1,0 +1,17 @@
+{
+  "name": "promotions-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check the retail system's promotion sheets (PDF) against head office's SPA workbook (xlsx)",
+  "scripts": {
+    "build": "node build.js",
+    "check": "node cli.mjs",
+    "test": "node --test"
+  },
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "pdfjs-dist": "^6.5.438",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}

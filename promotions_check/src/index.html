@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotions check</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="appbar">
+  <h1>Promotions check</h1>
+  <span class="sub">System promotion sheets (PDF) against head office's SPA workbook (xlsx). Nothing leaves this computer.</span>
+  <div id="filesbar" class="filesbar" hidden>
+    <ul id="loaded-inline" class="loaded"></ul>
+    <button id="change-files" type="button">Add / change files</button>
+  </div>
+</header>
+
+<main>
+  <section id="drop" class="drop" tabindex="0">
+    <p><strong>Drop files here</strong> (anywhere on the page), or <label class="pick">choose files<input id="files" type="file" multiple accept=".pdf,.xlsx"></label></p>
+    <p class="hint">Add the head office workbook (.xlsx) and every promotion PDF exported from the system. Each PDF is paired with its sheet by promotion reference.</p>
+    <ul id="loaded" class="loaded"></ul>
+  </section>
+
+  <p id="status" class="status" hidden></p>
+
+  <section id="results" hidden>
+    <!-- read errors stay visible, always: the result may be incomplete -->
+    <div id="errors"></div>
+
+    <details id="overview" class="overview">
+      <summary><span class="ov-title">Overview</span> <span id="overview-sum" class="ov-sum"></span></summary>
+      <div id="banners"></div>
+      <div id="cards" class="cards"></div>
+    </details>
+
+    <div id="controls" class="controls">
+      <nav id="picker" class="picker" aria-label="Promotion"></nav>
+      <div class="toolbar">
+        <nav id="tabs" class="tabs" role="tablist"></nav>
+        <input id="filter" type="search" placeholder="Filter rows…" aria-label="Filter rows">
+        <button id="xlsx" type="button">Download Excel</button>
+        <details class="menu" id="marks-menu">
+          <summary>Marks ▾</summary>
+          <div class="menu-list">
+            <button id="marks-save" type="button">Save marks to a file…</button>
+            <button id="marks-load" type="button">Load marks from a file…</button>
+            <button id="marks-clear" type="button" class="danger">Clear marks…</button>
+          </div>
+        </details>
+        <input id="marks-file" type="file" accept=".json,application/json" hidden>
+        <button id="group-digits" type="button" class="groupbtn"></button>
+        <button id="print" type="button">Print</button>
+      </div>
+      <p id="blurb" class="blurb"></p>
+      <div id="above-table"></div>
+    </div>
+
+    <div id="table" class="tablewrap"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
