@@ -15,6 +15,7 @@ import * as pdfjs  from 'pdfjs-dist/build/pdf.mjs';
 import * as worker from 'pdfjs-dist/build/pdf.worker.mjs';
 import * as XLSX   from 'xlsx';
 import { analyse }                                     from './analyse.js';
+import { searchRows }                                  from './search.js';
 import { reportTables, workbookOf, tabOf, markStats, checklistStats, checklistGroupKey, FINDING_MARKS,
          markKeysFor, marksFile, readMarksFile, mergeMarks } from './report.js';
 import { MANUAL_NOTE }                                 from './compare.js';
@@ -359,15 +360,14 @@ function showTable(){
   const t = tables.find(t => t.key === current) || tables[0];
   current = t.key;
   for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.tab === t.key);
-  const q = $('filter').value.trim().toLowerCase();
-  let rows = scoped(t);
-  const inPromo = rows.length;
-  const qDigits = /^[\d\s]+$/.test(q) ? q.replace(/\s+/g, '') : null;
-  if (q) rows = rows.filter(r => t.columns.some(c => String(r[c] ?? '').toLowerCase().includes(q)
-    || (qDigits && BARCODE_COLS.has(c) && String(r[c] ?? '').includes(qDigits))));
+  const q = activeQuery;
+  const inPromo = scoped(t).length;
+  /* search the table's own rows (their index is cached), then narrow to the promotion */
+  const found = q ? searchRows(t.rows, t.columns, q) : { rows: t.rows, fuzzy: false };
+  let rows = found.rows.filter(r => inScope(t, r));
   if (t.marking && view !== 'all') rows = rows.filter(r => (view === 'todo' ? stateOf(t, r) === 'todo' : stateOf(t, r) === view));
   $('blurb').innerHTML = `<strong class="print-only">${esc(t.title)}${currentRef ? ` — ${esc(currentRef)}` : ''}. </strong>` +
-    esc(t.blurb + (currentRef ? ` — showing ${currentRef} only.` : '') + (q ? ` — ${rows.length} of ${inPromo} rows match the filter.` : ''));
+    esc(t.blurb + (currentRef ? ` — showing ${currentRef} only.` : '') + (q ? ` — ${rows.length} of ${inPromo} rows match “${q}”${found.fuzzy ? ', including near matches (small typos allowed)' : ''}.` : ''));
   $('above-table').innerHTML = t.marking && inPromo ? `<div id="mark-head">${markHeaderHTML(t)}</div>` : '';
 
   const shown = rows.slice(0, MAX_ROWS);
@@ -376,16 +376,37 @@ function showTable(){
     $('table').innerHTML = `<p class="more">${t.marking && view === 'todo' && inPromo ? 'Nothing left to do here.' : 'Nothing here.'}</p>`;
     return;
   }
-  $('table').innerHTML = tableHTML(t, shown) + more;
-  const again = cursorKey && markRows().find(r => r.dataset.key === cursorKey);
-  if (again) again.classList.add('cursor'); else cursorKey = null;
+  /* Draw in stages: the first rows at once, the rest in the background in
+     chunks — a 1,100-row table costs ~300 ms to draw in one go, which made
+     typing in the filter stutter. A newer draw cancels the leftover chunks. */
+  const draw = tableRenderer(t);
+  const token = ++drawToken;
+  $('table').innerHTML = draw.head + draw.rows(shown.slice(0, FIRST_ROWS)) + '</tbody></table>' + more;
+  const restoreCursor = final => {
+    const again = cursorKey && markRows().find(r => r.dataset.key === cursorKey);
+    if (again) again.classList.add('cursor');
+    else if (final) cursorKey = null;
+  };
+  restoreCursor(shown.length <= FIRST_ROWS);
+  const tbody = $('table').querySelector('tbody');
+  let next = FIRST_ROWS;
+  const more_ = () => {
+    if (token !== drawToken || next >= shown.length) return;
+    tbody.insertAdjacentHTML('beforeend', draw.rows(shown.slice(next, next + CHUNK_ROWS)));
+    next += CHUNK_ROWS;
+    restoreCursor(next >= shown.length);
+    if (next < shown.length) setTimeout(more_, 0);
+  };
+  if (next < shown.length) setTimeout(more_, 30);
 }
+let drawToken = 0;
+const FIRST_ROWS = 150, CHUNK_ROWS = 250;
 
 /* One renderer for every table. Marked tables get ✓/⊘ (or ✓/✗) buttons in
    place of their mark column and an input for Note; everything from
    "HO row" on is metadata, drawn quieter. The checklist is grouped under
    its deal headings. */
-function tableHTML(t, rows){
+function tableRenderer(t){
   const markCol = t.key === 'manual' ? 'State' : 'Handled';
   const hidden = t.key === 'manual' ? new Set(['Promotion', 'Deal']) : new Set();
   const cols = t.columns.filter(c => !hidden.has(c));
@@ -393,8 +414,9 @@ function tableHTML(t, rows){
   const isMeta = i => metaFrom >= 0 && i >= metaFrom;
   const head = cols.map((c, i) => `<th class="${isMeta(i) ? 'meta' : ''}${i === metaFrom ? ' metastart' : ''}">${esc(t.marking && c === markCol ? 'Mark' : c)}</th>`).join('');
   const groupStats = t.key === 'manual' ? checklistStats(t.rows, marks).byGroup : null;
-  let html = `<table class="${t.key === 'manual' ? 'checklist ' : ''}${t.marking ? 'markable' : ''}"><thead><tr>${head}</tr></thead><tbody>`;
-  let lastGroup = null;
+  const open = `<table class="${t.key === 'manual' ? 'checklist ' : ''}${t.marking ? 'markable' : ''}"><thead><tr>${head}</tr></thead><tbody>`;
+  let lastGroup = null;                    /* carried across chunks, so a deal heading isn't repeated */
+  const rowsHTML = rows => { let html = '';
   for (const r of rows){
     if (groupStats){
       const g = checklistGroupKey(r);
@@ -419,7 +441,8 @@ function tableHTML(t, rows){
       return `<td class="${k}${c === 'Warning' && r[c] ? ' warn' : ''}">${esc(show(c, r[c]))}</td>`;
     }).join('') + '</tr>';
   }
-  return html + '</tbody></table>';
+  return html; };
+  return { head: open, rows: rowsHTML };
 }
 
 const groupText = g => g ? `${g.ok + g.wrong}/${g.total}` + (g.wrong ? ` · ${g.wrong} ✗` : '') + (g.todo === 0 ? ' ✓' : '') : '';
@@ -580,7 +603,24 @@ document.addEventListener('click', e => {
   for (const m of document.querySelectorAll('details.menu[open]')) if (!m.contains(e.target) || e.target.closest('.menu-list button')) m.open = false;
 });
 $('cards').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pickCard(e); } });
-$('filter').addEventListener('input', () => tables && showTable());
+/* The filter waits for a pause before redrawing: ~0.2 s while typing,
+   longer while deleting (people hold Backspace or tap it several times, and
+   each intermediate result would be thrown away), and a single letter only
+   after 1.5 s (it matches nearly everything). An unchanged query does
+   nothing. */
+let activeQuery = '';
+let filterTimer = null;
+$('filter').addEventListener('input', e => {
+  clearTimeout(filterTimer);
+  const q = $('filter').value.trim();
+  const deleting = /^delete/.test(e.inputType || '');
+  const wait = q.length === 1 ? 1500 : deleting ? 450 : 200;
+  filterTimer = setTimeout(() => {
+    if (q === activeQuery) return;
+    activeQuery = q;
+    if (tables) showTable();
+  }, wait);
+});
 $('print').addEventListener('click', () => window.print());
 showGroupButton();
 $('group-digits').addEventListener('click', () => {

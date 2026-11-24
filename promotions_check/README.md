@@ -30,6 +30,12 @@ uploaded anywhere; it works offline.
   <kbd>Esc</kbd> leaves it (or closes the Marks menu). A focused button keeps
   its own Space/Enter, and on tabs with nothing to mark the arrow keys just
   scroll.
+- **Filter box**: words in any order, each anywhere in the row ("white
+  sugar" finds *SUGAR WHITE*); small typos in words of 4+ letters are
+  forgiven ("suger", "chocalate") and the line under the tabs says when near
+  matches are included. Numbers are matched exactly, never "nearly"; a
+  barcode typed with spaces still matches. It waits for a pause before
+  redrawing (longer while deleting); one letter only after 1.5 s.
 - **Barcode groups**: the `1234567` button cycles plain → groups of 3 →
   groups of 4, for reading and typing in. Copying still gives plain digits.
 - **Marks are kept in this browser.** They carry over when you load next
@@ -93,6 +99,7 @@ exits 2 if any file could not be read cleanly (errors; notices alone exit 0).
 | `src/xlsx-read.js` | SheetJS adapter (raw cell grid) |
 | `src/compare.js` | pairing, matching, statuses, notes |
 | `src/gtin.js` | barcode check-digit / length sanity checks |
+| `src/search.js` | the filter box: word-order-free, typo-tolerant search |
 | `src/report.js` | result → tables (screen and Excel share these) |
 | `src/analyse.js` | files in → parsed + result; used by both `app.js` and `cli.mjs` |
 | `src/app.js` | browser UI |
