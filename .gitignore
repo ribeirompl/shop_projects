@@ -20,6 +20,10 @@
 promotions_check/samples/
 promotions_check/out/
 
+# christmas_card: past cards and downloaded clipart (unknown licences),
+# reference only — nothing in it is a build input
+christmas_card/reference/
+
 # marketing: original artwork (input to prep/, 37 MB) and the built PDFs
 marketing/LOGOS/
 marketing/build/

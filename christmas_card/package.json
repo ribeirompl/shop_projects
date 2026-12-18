@@ -1,0 +1,22 @@
+{
+  "name": "christmas-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Design the shop's Christmas card and print two A5 folded cards on A4",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dancing-script": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/lato": "^5.3.1",
+    "@fontsource/mountains-of-christmas": "^5.3.1",
+    "@fontsource/parisienne": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "esbuild": "^0.25.12"
+  },
+  "type": "module"
+}

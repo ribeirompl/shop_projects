@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Christmas card
+     1. CARD   — the printed artwork. All geometry in mm (see geometry.js).
+     2. CHROME — the editor around it. Never printed.
+   ========================================================================== */
+
+/* ---- 1. CARD ------------------------------------------------------------ */
+
+.sheet{
+  position: relative; width: 210mm; height: 297mm; overflow: hidden;
+  background: #fff;   /* screen only — print never relies on a background */
+}
+.panel{ position: absolute; width: 105mm; height: 148.5mm; overflow: hidden; }
+.thumb .panel{ position: relative; }
+.panel .art{ position: absolute; left: 0; top: 0; display: block; }
+
+.tbox{
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  text-align: center; line-height: 1.22;
+}
+.tbox .tin{ width: 100%; overflow-wrap: break-word; }
+.tbox.nowrap .tin{ white-space: nowrap; width: auto; }
+.tbox p{ margin: 0; }
+.tbox p + p{ margin-top: .9em; }
+.tbox .hl{
+  font-family: var(--hl-font); font-weight: var(--hl-weight); font-style: var(--hl-style);
+  font-size: calc(var(--hl-scale) * 1em); line-height: 1; white-space: nowrap;
+}
+.tbox .hl1{ color: var(--hl1); }
+.tbox .hl2{ color: var(--hl2); }
+.marks, .guides{ position: absolute; left: 0; top: 0; pointer-events: none; }
+
+@page{ size: A4 portrait; margin: 0; }
+
+@media print{
+  html, body{ margin: 0; background: #fff; }
+  #controls, #preview{ display: none !important; }
+  #print-root{ position: static !important; visibility: visible !important; }
+  .sheet{ break-after: page; }
+  .sheet:last-child{ break-after: auto; }
+  .guides{ display: none; }
+  .tbox.overflow{ outline: none; }
+}
+
+/* ---- 2. CHROME ---------------------------------------------------------- */
+
+:root{
+  --ink:#1c2024; --muted:#68707a; --rule:#e3e6ea; --bg:#eef1f4; --card:#fff;
+  --accent:#b3202a; --accent-ink:#fff; --sel:#1f6b3a;
+}
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0; display: grid; grid-template-columns: 370px 1fr;
+  font: 14px/1.4 'Lato', 'Segoe UI', Tahoma, sans-serif; color: var(--ink); background: var(--bg);
+}
+/* Laid out but off-screen, so fit.js can measure it (see app.js). */
+#print-root{ position: absolute; left: -10000px; top: 0; visibility: hidden; }
+
+#controls{ background: var(--card); border-right: 1px solid var(--rule); overflow-y: auto; height: 100vh; padding: 0 18px 40px; }
+#controls header{ position: sticky; top: 0; background: var(--card); padding: 16px 0 10px; border-bottom: 1px solid var(--rule); z-index: 2; }
+h1{ font: 400 34px/1 'Great Vibes', 'Segoe Script', serif; color: var(--accent); margin: 0 0 4px; }
+h2{ font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+h3{ font-size: 13px; margin: 14px 0 6px; }
+section{ padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.sub{ margin: 0 0 10px; color: var(--muted); }
+.hint{ color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+code{ background: #f1f2f4; border-radius: 3px; padding: 0 3px; }
+
+label{ display: block; margin: 8px 0 0; font-weight: 700; font-size: 13px; }
+label.inline input{ width: 90px; margin-left: 6px; }
+label.check{ font-weight: 400; display: flex; gap: 6px; align-items: baseline; }
+input:not([type=checkbox]), select, textarea{
+  display: block; width: 100%; margin-top: 4px; font: inherit; font-weight: 400;
+  padding: 6px 8px; border: 1px solid #c9ced4; border-radius: 6px; background: #fff;
+}
+label.inline input{ display: inline-block; }
+textarea{ resize: vertical; line-height: 1.45; }
+
+button{ font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid #c9ced4; background: #fff; cursor: pointer; }
+button:hover{ border-color: #8d96a0; }
+button.primary{ width: 100%; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; font-size: 15px; padding: 10px; }
+.row{ display: flex; gap: 8px; }
+.row button{ flex: 1; }
+
+#warnings:empty{ display: none; }
+#warnings{ margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #fdecea; color: #8a1c13; font-size: 13px; }
+
+.tiles{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tile{ padding: 3px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; line-height: 1.15; text-align: center; }
+.tile[aria-pressed=true]{ border: 2px solid var(--sel); padding: 2px; background: #f3f8f4; }
+.thumb{ width: 70px; height: 99px; overflow: hidden; border: 1px solid var(--rule); background: #fff; pointer-events: none; }
+.thumb .panel{ transform: scale(.1764); transform-origin: 0 0; }
+
+.swatches{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.swatch{ display: flex; align-items: center; gap: 8px; text-align: left; font-size: 12px; }
+.swatch[aria-pressed=true]{ border: 2px solid var(--sel); padding: 6px 11px; background: #f3f8f4; }
+.chips{ display: flex; }
+.chips i{ width: 12px; height: 18px; display: block; }
+.chips i:first-child{ border-radius: 3px 0 0 3px; } .chips i:last-child{ border-radius: 0 3px 3px 0; }
+
+#history ul{ list-style: none; margin: 0; padding: 0; }
+#history li{ display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; }
+#history li span{ color: var(--muted); }
+
+#preview{ height: 100vh; overflow: auto; padding: 24px; display: flex; gap: 24px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+figure{ margin: 0; }
+figcaption{ font-weight: 700; margin-bottom: 6px; }
+figcaption span{ font-weight: 400; color: var(--muted); margin-left: 6px; }
+.frame{ box-shadow: 0 2px 10px rgba(0,0,0,.15); background: #fff; overflow: hidden; }
+.frame .sheet{ transform-origin: 0 0; }
+.guides line{ stroke: #9aa3ad; stroke-width: .3; stroke-dasharray: 2 1.5; }
+.tbox.overflow{ outline: .6mm dashed #d0021b; }

@@ -24,6 +24,11 @@ you open in a browser — no internet, no install, works off a USB stick.
   workbook and the promotion PDFs exported from the retail system; see every
   price difference, missing line and extra line, and download it as Excel.
 
+- **[christmas_card/](christmas_card/)** — design the yearly Christmas card
+  from a set of drawn fronts, borders, colours and lettering (or let it surprise
+  you), then print two A5 fold-over cards per A4 sheet, double-sided. Replaces
+  the yearly Publisher file.
+
 - **[marketing/](marketing/)** — A5 adverts for OK Foods Blomtuin and Wool and
   More (each on its own, and both on one page), as print-ready PDFs in colour
   and greyscale. Unlike the others, the deliverable is a PDF, built locally (not committed).

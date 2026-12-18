@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--INLINE:FONTS-->
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<aside id="controls">
+  <header>
+    <h1>Christmas card</h1>
+    <p class="sub">Two A5 cards on one A4 sheet. Print double-sided, cut across the middle, fold each in half.</p>
+    <button id="print" class="primary">Print / Save as PDF</button>
+    <p class="hint">In the print dialog: <b>Two-sided</b>, <b>flip on long edge</b>, scale <b>Default/100%</b>.
+      No duplex printer? Print page 1, put the sheet back in (printed side down, same top edge) and print page 2.</p>
+    <div id="warnings" role="alert"></div>
+  </header>
+
+  <section>
+    <h2>Change it up</h2>
+    <div class="row">
+      <button id="surprise">🎲 Surprise me</button>
+      <button id="shuffle" title="Same design, new arrangement of leaves, snowflakes, baubles…">↻ Shuffle details</button>
+    </div>
+    <p class="hint">Surprise me picks a new front, border, colours and lettering, avoiding last year's.</p>
+  </section>
+
+  <section>
+    <h2>Year</h2>
+    <label class="inline">Wishing for the year <input id="year" type="number" min="2000" max="2100" step="1"></label>
+    <p class="hint">Used for <code>{year}</code> in the message and on fronts that show the year.</p>
+  </section>
+
+  <section>
+    <h2>Front cover</h2>
+    <div id="fronts" class="tiles"></div>
+    <label>Greeting <input id="headline" list="headlines" autocomplete="off"></label>
+    <datalist id="headlines">
+      <option value="Merry Christmas"><option value="Season's Greetings"><option value="Happy Holidays">
+      <option value="Blessed Christmas"><option value="Peace & Joy"><option value="Joy to the World">
+    </datalist>
+    <label>Line under it <input id="subline" placeholder="(optional)" autocomplete="off"></label>
+    <label class="check"><input id="showYear" type="checkbox"> Show the year on the front <span class="hint" id="yearNote"></span></label>
+  </section>
+
+  <section>
+    <h2>Inside message</h2>
+    <textarea id="message" rows="9" spellcheck="true"></textarea>
+    <p class="hint"><code>*words*</code> → first highlight colour, <code>_words_</code> → second,
+      <code>{year}</code> → the year, blank line → gap. Text shrinks to fit.</p>
+    <h3>Border round the message</h3>
+    <div id="borders" class="tiles"></div>
+  </section>
+
+  <section>
+    <h2>Colours</h2>
+    <div id="palettes" class="swatches"></div>
+  </section>
+
+  <section>
+    <h2>Lettering</h2>
+    <label>Greeting &amp; highlights <select id="headFont"></select></label>
+    <label>Message text <select id="bodyFont"></select></label>
+  </section>
+
+  <section>
+    <h2>Back &amp; inside-left</h2>
+    <label>Back cover <select id="back"></select></label>
+    <label>Inside left (opposite the message) <select id="insideLeft"></select></label>
+  </section>
+
+  <section>
+    <h2>Printing</h2>
+    <label class="check"><input id="marks" type="checkbox"> Cut &amp; fold marks in the margin</label>
+  </section>
+
+  <section>
+    <h2>Past years</h2>
+    <div id="history"><p class="hint">Each time you print, the design is remembered here (on this PC, in this browser).</p></div>
+  </section>
+</aside>
+
+<main id="preview">
+  <figure><figcaption>Page 1 — outside <span>back cover · front cover</span></figcaption><div class="frame" data-page="outside"></div></figure>
+  <figure><figcaption>Page 2 — inside <span>left · message</span></figcaption><div class="frame" data-page="inside"></div></figure>
+</main>
+
+<div id="print-root"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
